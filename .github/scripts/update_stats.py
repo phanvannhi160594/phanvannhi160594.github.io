@@ -19,7 +19,6 @@ with open('stats.json', encoding='utf-8') as f:
     stats = json.load(f)
 changed = False
 
-# YouTube: official Data API when the secret is configured; otherwise keep last known value.
 key = os.environ.get('YOUTUBE_API_KEY', '').strip()
 if key:
     try:
@@ -34,7 +33,6 @@ if key:
 else:
     print('YOUTUBE_API_KEY not set, keeping last youtube value')
 
-# TikTok: public profile page only; keep last known value on any failure.
 try:
     page = fetch('https://www.tiktok.com/@namifarm')
     m = re.search(r'"followerCount"\s*:\s*(\d+)', page)
@@ -48,8 +46,19 @@ try:
 except Exception as e:
     print('tiktok fetch failed, keeping last value', repr(e))
 
-# Facebook: manual/official-connection field only, no login scraping.
-print('facebook followers kept from stats.json', stats['facebook'].get('display'))
+fb_token = os.environ.get('FACEBOOK_ACCESS_TOKEN', '').strip()
+fb_id = os.environ.get('FACEBOOK_PAGE_ID', '').strip()
+if fb_token and fb_id:
+    try:
+        data = json.loads(fetch('https://graph.facebook.com/v21.0/' + urllib.parse.quote(fb_id) + '?fields=followers_count&access_token=' + urllib.parse.quote(fb_token)))
+        followers = int(data['followers_count'])
+        stats['facebook'].update(followers=followers, display=f'{followers:,}'.replace(',', '.'), exact=True, source='facebook-graph-api')
+        changed = True
+        print('facebook followers exact', followers)
+    except Exception as e:
+        print('facebook api failed, keeping last value', repr(e))
+else:
+    print('FACEBOOK_ACCESS_TOKEN/FACEBOOK_PAGE_ID not set, keeping public rounded value', stats['facebook'].get('display'))
 
 if changed:
     stats['updated_at'] = date.today().isoformat()
@@ -57,7 +66,6 @@ if changed:
         json.dump(stats, f, ensure_ascii=False, indent=2)
         f.write('\n')
 
-# Frontend: point the three stat cards at stats.json with baked-in fallbacks.
 with open('index.html', encoding='utf-8') as f:
     html = f.read()
 original = html
@@ -69,8 +77,8 @@ html = html.replace('Khoảng 3K người theo dõi', f'<span data-stat="faceboo
 html = html.replace('590 người đăng ký', f'<span data-stat="youtube">{yt}</span> người đăng ký')
 if 'data-stat-updated' not in html:
     html = html.replace('</div><section class="reveal characters">', '</div><p data-stat-updated style="text-align:center;color:#53665c;font-size:13px;font-weight:700;margin:8px 0 0"></p><section class="reveal characters">', 1)
-if 'stats.json' not in html:
-    script = "<script>fetch('stats.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(s){document.querySelectorAll('[data-stat]').forEach(function(el){var v=s[el.getAttribute('data-stat')];if(v&&v.display)el.textContent=v.display;});var u=document.querySelector('[data-stat-updated]');if(u&&s.updated_at){var p=s.updated_at.split('-');u.textContent='Cập nhật số theo dõi: '+p[2]+'/'+p[1]+'/'+p[0];}}).catch(function(){});</script>"
+script = "<script>(function(){function loadStats(){fetch('stats.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(s){document.querySelectorAll('[data-stat]').forEach(function(el){var v=s[el.getAttribute('data-stat')];if(v&&v.display)el.textContent=v.display;});var u=document.querySelector('[data-stat-updated]');if(u&&s.updated_at){var p=s.updated_at.split('-');u.textContent='Cập nhật số theo dõi: '+p[2]+'/'+p[1]+'/'+p[0];}}).catch(function(){});}loadStats();setInterval(loadStats,60000);})();</script>"
+if 'loadStats' not in html:
     html = html.replace('</body>', script + '</body>', 1)
 if html != original:
     with open('index.html', 'w', encoding='utf-8') as f:
