@@ -1,7 +1,7 @@
 import io, os, re, html, urllib.request, urllib.parse
 from PIL import Image, ImageOps, ImageFilter
 
-UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36'}
+UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36', 'Referer': 'https://www.facebook.com/', 'Accept': 'image/avif,image/webp,image/*,*/*;q=0.8'}
 
 def fetch(url):
     req = urllib.request.Request(url, headers=UA)
@@ -19,7 +19,7 @@ def facebook_thumb(reel_id):
     print('facebook', reel_id, 'thumb candidates', len(candidates))
     if not candidates:
         raise RuntimeError('no facebook thumbnail found')
-    imgs=[fetch_image(c) for c in list(dict.fromkeys(candidates))[:12]]; print('facebook candidate sizes',[im.size for im in imgs]); return min(imgs, key=lambda im: abs(im.width/im.height-0.5625))
+        exec(chr(10).join(["def safe(c):"," try:","  return fetch_image(c)"," except Exception as e:","  print('candidate failed',repr(e))"]), globals()); imgs=[im for im in map(safe, list(dict.fromkeys(candidates))[:20]) if im]; print('facebook candidate sizes',[im.size for im in imgs]); return min(imgs, key=lambda im: abs(im.width/im.height-0.5625))
 
 def tiktok_thumb(video_id):
     for url in ['https://www.tiktok.com/embed/v2/' + video_id, 'https://www.tiktok.com/@namifarm/video/' + video_id]:
