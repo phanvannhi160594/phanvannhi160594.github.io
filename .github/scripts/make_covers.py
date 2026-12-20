@@ -21,7 +21,7 @@ def facebook_thumb(reel_id):
         raise RuntimeError('no facebook thumbnail found')
         exec(chr(10).join(["def safe(c):"," try:","  return fetch_image(c)"," except Exception as e:","  print('candidate failed',repr(e))"]), globals()); imgs=[im for im in map(safe, list(dict.fromkeys(candidates))[:20]) if im]; print('facebook candidate sizes',[im.size for im in imgs]); return min(imgs, key=lambda im: abs(im.width/im.height-0.5625))
 
-exec(chr(10).join(["def facebook_thumb(reel_id, _orig=facebook_thumb):"," import subprocess, json"," try:","  out=subprocess.check_output(['yt-dlp','--no-warnings','-J','https://www.facebook.com/reel/'+reel_id],text=True,timeout=90)","  thumb=json.loads(out).get('thumbnail')","  print('yt-dlp thumb',thumb)","  return fetch_image(thumb) if thumb else _orig(reel_id)"," except Exception as e:","  print('yt-dlp failed',repr(e)); return _orig(reel_id)"]),globals())def tiktok_thumb(video_id):
+exec(chr(10).join(["def facebook_thumb(reel_id, _orig=facebook_thumb):"," import subprocess, json"," try:","  out=subprocess.check_output(['yt-dlp','--no-warnings','-J','https://www.facebook.com/reel/'+reel_id],text=True,timeout=90)","  thumb=json.loads(out).get('thumbnail')","  print('yt-dlp thumb',thumb)","  return fetch_image(thumb) if thumb else _orig(reel_id)"," except Exception as e:","  print('yt-dlp failed',repr(e)); return _orig(reel_id)"]),globals()) 
 def tiktok_thumb(video_id):
     for url in ['https://www.tiktok.com/embed/v2/' + video_id, 'https://www.tiktok.com/@namifarm/video/' + video_id]:
         try:
