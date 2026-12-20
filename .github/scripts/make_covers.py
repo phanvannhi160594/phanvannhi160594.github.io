@@ -43,7 +43,7 @@ def tiktok_thumb(video_id):
 
 exec(chr(10).join(["def tiktok_thumb(video_id, _orig=tiktok_thumb):"," import subprocess, json"," try:","  out=subprocess.check_output(['yt-dlp','--no-warnings','-J','https://www.tiktok.com/@namifarm/video/'+video_id],text=True,timeout=90)","  thumb=json.loads(out).get('thumbnail')","  print('yt-dlp tiktok thumb',thumb)","  return fetch_image(thumb) if thumb else _orig(video_id)"," except Exception as e:","  print('yt-dlp tiktok failed',repr(e)); return _orig(video_id)"]),globals())
 def save_cover(im, dst):
-        im = im.crop(im.convert('L').point(lambda p: 255 if p > 18 else 0).getbbox() or (0, 0, im.width, im.height)); w, h = im.size
+    im = im.crop(im.convert('L').point(lambda p: 255 if p > 18 else 0).getbbox() or (0, 0, im.width, im.height)); w, h = im.size
     target = 9 / 16
     if w / h >= 0.75:
         bg = im.resize((360, 640), Image.LANCZOS).filter(ImageFilter.GaussianBlur(24))
