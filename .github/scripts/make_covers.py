@@ -19,7 +19,7 @@ def facebook_thumb(reel_id):
     print('facebook', reel_id, 'thumb candidates', len(candidates))
     if not candidates:
         raise RuntimeError('no facebook thumbnail found')
-    return fetch_image(candidates[0])
+    imgs=[fetch_image(c) for c in list(dict.fromkeys(candidates))[:12]]; print('facebook candidate sizes',[im.size for im in imgs]); return min(imgs, key=lambda im: abs(im.width/im.height-0.5625))
 
 def tiktok_thumb(video_id):
     for url in ['https://www.tiktok.com/embed/v2/' + video_id, 'https://www.tiktok.com/@namifarm/video/' + video_id]:
