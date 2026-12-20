@@ -1,0 +1,78 @@
+import io, os, re, html, urllib.request, urllib.parse
+from PIL import Image, ImageOps, ImageFilter
+
+UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36'}
+
+def fetch(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return r.read()
+
+def fetch_image(url):
+    return ImageOps.exif_transpose(Image.open(io.BytesIO(fetch(url)))).convert('RGB')
+
+def facebook_thumb(reel_id):
+    url = 'https://www.facebook.com/plugins/video.php?href=' + urllib.parse.quote('https://www.facebook.com/reel/' + reel_id, safe='') + '&show_text=false&width=405'
+    page = html.unescape(fetch(url).decode('utf-8', 'ignore').replace('\\/', '/'))
+    candidates = re.findall(r'https://scontent[^"\' ]+\.jpg[^"\' ]*', page)
+    candidates = [c for c in candidates if 'profile' not in c and 's320x320' not in c]
+    print('facebook', reel_id, 'thumb candidates', len(candidates))
+    if not candidates:
+        raise RuntimeError('no facebook thumbnail found')
+    return fetch_image(candidates[0])
+
+def tiktok_thumb(video_id):
+    for url in ['https://www.tiktok.com/embed/v2/' + video_id, 'https://www.tiktok.com/@namifarm/video/' + video_id]:
+        try:
+            page = html.unescape(fetch(url).decode('utf-8', 'ignore').replace('\\/', '/').replace('\\u002F', '/'))
+        except Exception as e:
+            print('tiktok fetch failed', url, repr(e))
+            continue
+        candidates = re.findall(r'https://[^"\' ]*tiktokcdn[^"\' ]+\.(?:jpeg|jpg|webp)[^"\' ]*', page)
+        candidates = [c for c in candidates if 'avatar' not in c]
+        print('tiktok', video_id, url, 'thumb candidates', len(candidates))
+        if candidates:
+            return fetch_image(candidates[0])
+    page = fetch('https://anhtuanhaynoi.blogspot.com/').decode('utf-8', 'ignore')
+    imgs = re.findall(r'<img[^>]+>', page)
+    print('blogspot img tags', len(imgs))
+    for tag in imgs:
+        print('blogspot img', tag[:300])
+    raise RuntimeError('no tiktok thumbnail found')
+
+def save_cover(im, dst):
+    w, h = im.size
+    target = 9 / 16
+    if w / h >= 0.75:
+        bg = im.resize((405, 720), Image.LANCZOS).filter(ImageFilter.GaussianBlur(24))
+        fg = im.copy()
+        fg.thumbnail((405, 720), Image.LANCZOS)
+        bg.paste(fg, ((405 - fg.width) // 2, (720 - fg.height) // 2))
+        out = bg
+    elif w / h > target:
+        nw = int(h * target); x = (w - nw) // 2
+        out = im.crop((x, 0, x + nw, h)).resize((405, 720), Image.LANCZOS)
+    else:
+        nh = int(w / target); y = max(0, (h - nh) // 3)
+        out = im.crop((0, y, w, y + nh)).resize((405, 720), Image.LANCZOS)
+    out.save(dst, 'WEBP', quality=80, method=6)
+    print(dst, out.size, os.path.getsize(dst), 'bytes')
+
+def make(dst, getter):
+    try:
+        save_cover(getter(), dst)
+    except Exception as e:
+        print('FAILED cover', dst, repr(e))
+
+make('assets/video-fb-tho-sua-ong-nuoc.webp', lambda: facebook_thumb('1649024480224502'))
+make('assets/video-fb-vit-lon.webp', lambda: facebook_thumb('1646975490808337'))
+make('assets/video-fb-dao-hoa.webp', lambda: facebook_thumb('1156619250623766'))
+make('assets/video-fb-cau-ca.webp', lambda: facebook_thumb('1599867701905595'))
+make('assets/video-tt-tuan-nay-la-lam.webp', lambda: tiktok_thumb('7512139164393950471'))
+make('assets/video-tt-lai-la-anh-tuan.webp', lambda: tiktok_thumb('7512088329102331143'))
+make('assets/video-tt-yeu-a-tuan.webp', lambda: tiktok_thumb('7511921624107535624'))
+make('assets/video-tt-tren-thong-kinh-su.webp', lambda: tiktok_thumb('7512065930529099015'))
+make('assets/video-yt-mien-tay-mua-nuoc-lu.webp', lambda: fetch_image('https://i.ytimg.com/vi/vOtOwB_ZnoY/hqdefault.jpg'))
+make('assets/video-yt-karaoke-bai-ca-dat-phuong-nam.webp', lambda: fetch_image('https://i.ytimg.com/vi/kwwSC8EmJuc/hqdefault.jpg'))
+make('assets/video-yt-karaoke-dia-mien-tay.webp', lambda: fetch_image('https://i.ytimg.com/vi/ZleO6XzD88I/hqdefault.jpg'))
+make('assets/video-yt-karaoke-ve-day-ben-nhau.webp', lambda: fetch_image('https://i.ytimg.com/vi/hq_G5J4cDlc/hqdefault.jpg'))
