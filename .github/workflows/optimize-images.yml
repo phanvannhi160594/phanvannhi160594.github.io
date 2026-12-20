@@ -14,7 +14,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from PIL import Image, ImageOps
-          import os, io, re, html, urllib.request
+          import os, io, re, html, json, urllib.request
           def save(im, path, q=82):
               im = ImageOps.exif_transpose(im).convert('RGB')
               if path.endswith('.webp'):
@@ -50,12 +50,12 @@ jobs:
                   nh = int(w / target); y = max(0, (h - nh) // 3); im = im.crop((0, y, w, y + nh))
               save(im.resize((405, 720), Image.LANCZOS), dst, 78)
           def tiktok_thumb(video_id):
-              alt = {'7512139164393950471': 'Tuấn này lạ lắm', '7512088329102331143': 'Lại là anh Tuấn'}[video_id]
-              api = 'https://anhtuanhaynoi.blogspot.com/'
+              api = 'https://anhtuanhaynoi.blogspot.com/feeds/posts/default?alt=json&max-results=25'
+              req = urllib.request.Request(api, headers={'User-Agent': 'Mozilla/5.0'})
               req = urllib.request.Request(api, headers={'User-Agent': 'Mozilla/5.0'})
               with urllib.request.urlopen(req, timeout=30) as r:
-                  page = r.read().decode('utf-8', 'ignore')
-              m = re.search(r'<img[^>]+alt="' + re.escape(alt) + r'"[^>]+src="([^"]+)"', page) or re.search(r'<img[^>]+src="([^"]+)"[^>]+alt="' + re.escape(alt) + r'"', page); return fetch_image(html.unescape(m.group(1)))
+                  data = json.loads(r.read().decode('utf-8', 'ignore'))
+              entries = data['feed'].get('entry', []); content = next((e.get('content', {}).get('$t', '') for e in entries if video_id in e.get('content', {}).get('$t', '')), ''); m = re.search(r'<img[^>]+src="([^"]+)"', content); return fetch_image(html.unescape(m.group(1)))
           def make_cover(dst, getter, fallback):
               try:
                   cover(getter(), dst)
