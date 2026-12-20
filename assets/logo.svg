@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Anh Tuan Hay Noi - NAMI Farm logo">
+<title>Anh Tuấn Hay Nói — NAMI Farm</title>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3d24"/><stop offset=".55" stop-color="#147a43"/><stop offset="1" stop-color="#2d9d5f"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe8a3"/><stop offset="1" stop-color="#e8a51c"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#g)"/>
+<circle cx="256" cy="256" r="218" fill="none" stroke="url(#gold)" stroke-width="10"/>
+<circle cx="256" cy="256" r="196" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>
+<path d="M96 150 Q256 70 416 150" fill="none" stroke="#ffe8a3" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+<path d="M330 96 C360 62 402 58 430 70 C424 104 396 132 358 134 C338 134 324 118 330 96Z" fill="#8ee6a8"/>
+<path d="M338 126 C368 102 396 86 424 74" fill="none" stroke="#0b3d24" stroke-width="6" stroke-linecap="round"/>
+<text x="256" y="268" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="158" font-weight="900" letter-spacing="-8" fill="#ffffff">AT</text>
+<path d="M150 300 Q256 340 362 300 L340 348 L300 318 Q220 338 150 300Z" fill="url(#gold)"/>
+<circle cx="205" cy="315" r="9" fill="#0b3d24"/><circle cx="256" cy="324" r="9" fill="#0b3d24"/><circle cx="307" cy="315" r="9" fill="#0b3d24"/>
+<text x="256" y="408" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="900" letter-spacing="2" fill="#ffffff">ANH TUẤN HAY NÓI</text>
+<text x="256" y="448" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing="8" fill="#ffe8a3">NAMI FARM</text>
+</svg>
