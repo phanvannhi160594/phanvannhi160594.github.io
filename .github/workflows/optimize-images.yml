@@ -9,7 +9,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Pillow
-        run: pip install --quiet pillow
+        run: pip install --quiet pillow yt-dlp
       - name: Create optimized web images
         run: |
           python3 - <<'PY'
