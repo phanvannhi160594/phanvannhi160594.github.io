@@ -31,7 +31,7 @@ def tiktok_thumb(video_id):
             continue
         candidates = re.findall(r'https://[^"\' ]*tiktokcdn[^"\' ]+\.(?:jpeg|jpg|webp)[^"\' ]*', page)
         candidates = [c for c in candidates if 'avatar' not in c]
-        print('tiktok', video_id, url, 'thumb candidates', len(candidates))
+        exec(chr(10).join(["import re as _re","_m=_re.search(r'property=\"og:image\" content=\"([^\"]+)\"',page) or _re.search(r'\"originCover\":\"([^\"]+)\"',page) or _re.search(r'\"cover\":\"([^\"]+)\"',page)","print('tiktok og cover',_m.group(1)[:160] if _m else None)","candidates[:]=[_m.group(1)] if _m else candidates"]),globals(),locals()); print('tiktok', video_id, url, 'thumb candidates', len(candidates))
         if candidates:
             return min([fetch_image(c) for c in list(dict.fromkeys(candidates))[:8]], key=lambda im: im.width/im.height)
     page = fetch('https://anhtuanhaynoi.blogspot.com/').decode('utf-8', 'ignore')
