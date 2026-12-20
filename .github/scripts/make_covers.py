@@ -19,7 +19,7 @@ def facebook_thumb(reel_id):
     print('facebook', reel_id, 'thumb candidates', len(candidates))
     if not candidates:
         raise RuntimeError('no facebook thumbnail found')
-    return min([fetch_image(c) for c in list(dict.fromkeys(candidates))[:8]], key=lambda im: im.width/im.height)
+    return fetch_image(candidates[0])
 
 def tiktok_thumb(video_id):
     for url in ['https://www.tiktok.com/embed/v2/' + video_id, 'https://www.tiktok.com/@namifarm/video/' + video_id]:
@@ -44,18 +44,18 @@ def save_cover(im, dst):
     im = im.crop(im.convert('L').point(lambda p: 255 if p > 18 else 0).getbbox() or (0, 0, im.width, im.height)); w, h = im.size
     target = 9 / 16
     if w / h >= 0.75:
-        bg = im.resize((405, 720), Image.LANCZOS).filter(ImageFilter.GaussianBlur(24))
+        bg = im.resize((360, 640), Image.LANCZOS).filter(ImageFilter.GaussianBlur(24))
         fg = im.copy()
-        fg.thumbnail((405, 720), Image.LANCZOS)
-        bg.paste(fg, ((405 - fg.width) // 2, (720 - fg.height) // 2))
+        fg.thumbnail((360, 640), Image.LANCZOS)
+        bg.paste(fg, ((360 - fg.width) // 2, (640 - fg.height) // 2))
         out = bg
     elif w / h > target:
         nw = int(h * target); x = (w - nw) // 2
-        out = im.crop((x, 0, x + nw, h)).resize((405, 720), Image.LANCZOS)
+        out = im.crop((x, 0, x + nw, h)).resize((360, 640), Image.LANCZOS)
     else:
         nh = int(w / target); y = max(0, (h - nh) // 3)
-        out = im.crop((0, y, w, y + nh)).resize((405, 720), Image.LANCZOS)
-    out.save(dst, 'WEBP', quality=80, method=6)
+        out = im.crop((0, y, w, y + nh)).resize((360, 640), Image.LANCZOS)
+    out.save(dst, 'WEBP', quality=72, method=6)
     print(dst, out.size, os.path.getsize(dst), 'bytes')
 
 def make(dst, getter):
