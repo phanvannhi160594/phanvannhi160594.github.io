@@ -33,7 +33,7 @@ jobs:
           circle('assets/976ea730ce1de1804377dd6a54add28de206a0dab31befd963b2a934b325a2b2.jpg', 'assets/tuan-circle.webp', 0.526, 0.354)
           circle('assets/eb4513a848a6eabde8dcf1371daf3b0104e5392c61d81913d9a6302f4ca6ffd2.jpg', 'assets/phuc-py-circle.webp', 0.474, 0.326)
           poster = ImageOps.exif_transpose(Image.open('assets/poster-atuan-farm.jpg')).convert('RGB')
-          save(poster.resize((1200, 675), Image.LANCZOS), 'assets/poster-atuan-farm-web.webp', 80)
+          save(poster.resize((1200, 675), Image.LANCZOS), 'assets/poster-atuan-farm-web.webp', 80); banner = ImageOps.exif_transpose(Image.open('assets/486760477a7bb672e50c34ddf9d95227fefc9fce6ab4da5231ac737ac0bc98c9.jpg')).convert('RGB'); print('banner source', banner.size); [save(banner.resize((w, int(banner.height * w / banner.width)), Image.LANCZOS), f'assets/banner-atuan-farm-{w}.webp', 82) for w in (1600, 900)]
           logo = ImageOps.exif_transpose(Image.open('assets/logo-atuan-farm.jpg')).convert('RGB')
           save(logo.resize((264, 264), Image.LANCZOS), 'assets/logo-atuan-farm-264.webp', 85)
           save(logo.resize((180, 180), Image.LANCZOS), 'assets/logo-atuan-farm-180.jpg', 85)
@@ -73,6 +73,6 @@ jobs:
         run: |
           python3 .github/scripts/make_covers.py; python3 .github/scripts/update_site.py; python3 .github/scripts/update_stats.py; git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/tuan-circle.webp assets/phuc-py-circle.webp assets/poster-atuan-farm-web.webp assets/logo-atuan-farm-264.webp assets/logo-atuan-farm-180.jpg assets/video-*.webp index.html stats.json
+          git add assets/banner-atuan-farm-1600.webp assets/banner-atuan-farm-900.webp assets/tuan-circle.webp assets/phuc-py-circle.webp assets/poster-atuan-farm-web.webp assets/logo-atuan-farm-264.webp assets/logo-atuan-farm-180.jpg assets/video-*.webp index.html stats.json
           git diff --cached --quiet || git commit -m 'Add optimized web images'
           git push
