@@ -19,7 +19,7 @@ def facebook_thumb(reel_id):
     print('facebook', reel_id, 'thumb candidates', len(candidates))
     if not candidates:
         raise RuntimeError('no facebook thumbnail found')
-    return fetch_image(candidates[0])
+    return min([fetch_image(c) for c in list(dict.fromkeys(candidates))[:8]], key=lambda im: im.width/im.height)
 
 def tiktok_thumb(video_id):
     for url in ['https://www.tiktok.com/embed/v2/' + video_id, 'https://www.tiktok.com/@namifarm/video/' + video_id]:
@@ -32,7 +32,7 @@ def tiktok_thumb(video_id):
         candidates = [c for c in candidates if 'avatar' not in c]
         print('tiktok', video_id, url, 'thumb candidates', len(candidates))
         if candidates:
-            return fetch_image(candidates[0])
+            return min([fetch_image(c) for c in list(dict.fromkeys(candidates))[:8]], key=lambda im: im.width/im.height)
     page = fetch('https://anhtuanhaynoi.blogspot.com/').decode('utf-8', 'ignore')
     imgs = re.findall(r'<img[^>]+>', page)
     print('blogspot img tags', len(imgs))
@@ -41,7 +41,7 @@ def tiktok_thumb(video_id):
     raise RuntimeError('no tiktok thumbnail found')
 
 def save_cover(im, dst):
-    w, h = im.size
+    im = im.crop(im.convert('L').point(lambda p: 255 if p > 18 else 0).getbbox() or (0, 0, im.width, im.height)); w, h = im.size
     target = 9 / 16
     if w / h >= 0.75:
         bg = im.resize((405, 720), Image.LANCZOS).filter(ImageFilter.GaussianBlur(24))
