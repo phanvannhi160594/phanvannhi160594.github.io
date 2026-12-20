@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" role="img" aria-label="Anh Tuan Hay Noi poster - Tuan and Phuc Py">
+<title>Anh Tuấn Hay Nói — Tuấn &amp; Phúc Py — NAMI Farm</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#062b19"/><stop offset=".55" stop-color="#0d5c33"/><stop offset="1" stop-color="#178a4c"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe8a3"/><stop offset="1" stop-color="#e8a51c"/></linearGradient>
+<clipPath id="photo"><rect x="880" y="64" width="648" height="772" rx="42"/></clipPath>
+<clipPath id="face"><circle cx="850" cy="716" r="112"/></clipPath>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<circle cx="120" cy="90" r="260" fill="#ffffff" opacity=".06"/><circle cx="760" cy="840" r="320" fill="#ffe8a3" opacity=".10"/><circle cx="1510" cy="40" r="210" fill="#ffffff" opacity=".08"/>
+<path d="M0 760 Q280 660 560 740 T1120 730 V900 H0Z" fill="#042114" opacity=".55"/>
+<path d="M0 800 Q320 710 640 790 T1280 780 V900 H0Z" fill="#02170d" opacity=".65"/>
+<image href="logo.svg" xlink:href="logo.svg" x="84" y="70" width="132" height="132"/>
+<text x="240" y="128" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="900" letter-spacing="7" fill="#ffe8a3">NAMI FARM</text>
+<text x="242" y="170" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#d9f5e3">HÀI MIỀN TÂY</text>
+<text x="84" y="330" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="900" fill="#ffffff">ANH TUẤN</text>
+<text x="84" y="452" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="900" fill="url(#gold)">HAY NÓI</text>
+<rect x="88" y="492" width="150" height="10" rx="5" fill="#ffe8a3"/>
+<text x="88" y="562" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#ffffff">Tuấn &amp; Phúc Py</text>
+<text x="88" y="616" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#d9f5e3">Chuyện quê nhà, cười mỗi ngày</text>
+<rect x="88" y="664" width="430" height="72" rx="36" fill="#ffffff"/>
+<text x="303" y="712" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="900" fill="#0d5c33">anhtuanhaynoi.com</text>
+<g clip-path="url(#photo)"><svg x="880" y="64" width="648" height="772" viewBox="40 270 1104 1315"><image href="poster-cam-on-637k.webp" xlink:href="poster-cam-on-637k.webp" width="1184" height="2096"/></svg></g>
+<rect x="880" y="64" width="648" height="772" rx="42" fill="none" stroke="#ffe8a3" stroke-width="8"/>
+<g clip-path="url(#face)"><svg x="738" y="604" width="224" height="224" viewBox="90 1700 470 470"><image href="ref-tuan-character-preset.jpg" xlink:href="ref-tuan-character-preset.jpg" width="1792" height="2400"/></svg></g>
+<circle cx="850" cy="716" r="112" fill="none" stroke="#ffffff" stroke-width="10"/>
+<circle cx="850" cy="716" r="122" fill="none" stroke="url(#gold)" stroke-width="5"/>
+</svg>
