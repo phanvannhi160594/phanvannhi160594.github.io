@@ -14,7 +14,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from PIL import Image, ImageOps
-          import os, io, json, urllib.request, urllib.parse
+          import os, io, re, html, urllib.request
           def save(im, path, q=82):
               im = ImageOps.exif_transpose(im).convert('RGB')
               if path.endswith('.webp'):
@@ -50,19 +50,19 @@ jobs:
                   nh = int(w / target); y = max(0, (h - nh) // 3); im = im.crop((0, y, w, y + nh))
               save(im.resize((405, 720), Image.LANCZOS), dst, 78)
           def tiktok_thumb(video_id):
-              video_url = 'https://www.tiktok.com/@namifarm/video/' + video_id
-              api = 'https://www.tiktok.com/oembed?url=' + urllib.parse.quote(video_url, safe='')
+              alt = {'7512139164393950471': 'Tuấn này lạ lắm', '7512088329102331143': 'Lại là anh Tuấn'}[video_id]
+              api = 'https://anhtuanhaynoi.blogspot.com/'
               req = urllib.request.Request(api, headers={'User-Agent': 'Mozilla/5.0'})
               with urllib.request.urlopen(req, timeout=30) as r:
-                  data = json.load(r)
-              return fetch_image(data['thumbnail_url'])
+                  page = r.read().decode('utf-8', 'ignore')
+              m = re.search(r'<img[^>]+alt="' + re.escape(alt) + r'"[^>]+src="([^"]+)"', page) or re.search(r'<img[^>]+src="([^"]+)"[^>]+alt="' + re.escape(alt) + r'"', page); return fetch_image(html.unescape(m.group(1)))
           def make_cover(dst, getter, fallback):
               try:
                   cover(getter(), dst)
               except Exception as e:
                   print('fallback for', dst, repr(e))
                   cover(Image.open(fallback).convert('RGB'), dst)
-          make_cover('assets/video-fb-tho-sua-ong-nuoc.webp', lambda: tiktok_thumb('7720574964696452360'), 'assets/poster-atuan-farm.jpg')
+          make_cover('assets/video-fb-tho-sua-ong-nuoc.webp', lambda: tiktok_thumb('7720574964696452360'), 'assets/976ea730ce1de1804377dd6a54add28de206a0dab31befd963b2a934b325a2b2.jpg')
           make_cover('assets/video-fb-vit-lon.webp', lambda: fetch_image('https://graph.facebook.com/1646975490808337/picture?type=large'), 'assets/eb4513a848a6eabde8dcf1371daf3b0104e5392c61d81913d9a6302f4ca6ffd2.jpg')
           make_cover('assets/video-tt-tuan-nay-la-lam.webp', lambda: tiktok_thumb('7512139164393950471'), 'assets/poster-atuan-farm.jpg')
           make_cover('assets/video-tt-lai-la-anh-tuan.webp', lambda: tiktok_thumb('7512088329102331143'), 'assets/poster-atuan-farm.jpg')
